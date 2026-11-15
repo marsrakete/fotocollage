@@ -1632,8 +1632,20 @@ input[type="file"] { color: var(--muted); }
   .ui-photo .step-panel[data-step="3"] .collage-preview {
     min-height: 360px;
   }
+  .ui-photo .step-panel[data-step="3"] .editor-sidebar {
+    height: calc(100svh - 112px);
+    min-height: 0;
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior-y: contain;
+    -webkit-overflow-scrolling: touch;
+    touch-action: pan-y;
+    padding-right: 2px;
+    padding-bottom: 12px;
+  }
   .ui-photo .step-panel[data-step="3"] .editor-panel {
-    max-height: calc(100svh - 96px);
+    max-height: none;
     padding: 16px;
+    overflow: visible;
   }
 }

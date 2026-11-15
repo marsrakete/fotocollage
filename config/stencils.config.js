@@ -135,6 +135,16 @@
       label: Object.freeze({ de: "Weihnachtsbaum", en: "Christmas tree", fr: "Sapin de Noel" }),
     }),
     Object.freeze({
+      id: "christmas-tree-solid",
+      src: "./config/stencils/christmas-tree-solid.svg",
+      label: Object.freeze({ de: "Weihnachtsbaum massiv", en: "Solid Christmas tree", fr: "Sapin de Noel plein" }),
+    }),
+    Object.freeze({
+      id: "christmas-branch-candle",
+      src: "./config/stencils/christmas-branch-candle.svg",
+      label: Object.freeze({ de: "Tannenzweig mit Kerze", en: "Fir branch with candle", fr: "Branche de sapin avec bougie" }),
+    }),
+    Object.freeze({
       id: "christmas-star-tail",
       src: "./config/stencils/christmas-star-tail.svg",
       label: Object.freeze({ de: "Weihnachtsstern mit Schweif", en: "Christmas star with tail", fr: "Etoile de Noel avec trainee" }),
@@ -143,6 +153,26 @@
       id: "christmas-star",
       src: "./config/stencils/christmas-star.svg",
       label: Object.freeze({ de: "Weihnachtsstern", en: "Christmas star", fr: "Etoile de Noel" }),
+    }),
+    Object.freeze({
+      id: "stars-3",
+      src: "./config/stencils/stars-3.svg",
+      label: Object.freeze({ de: "3 sechszackige Sterne", en: "3 six-pointed stars", fr: "3 etoiles a six branches" }),
+    }),
+    Object.freeze({
+      id: "stars-5",
+      src: "./config/stencils/stars-5.svg",
+      label: Object.freeze({ de: "5 sechszackige Sterne", en: "5 six-pointed stars", fr: "5 etoiles a six branches" }),
+    }),
+    Object.freeze({
+      id: "stars-6",
+      src: "./config/stencils/stars-6.svg",
+      label: Object.freeze({ de: "6 sechszackige Sterne", en: "6 six-pointed stars", fr: "6 etoiles a six branches" }),
+    }),
+    Object.freeze({
+      id: "stars-7",
+      src: "./config/stencils/stars-7.svg",
+      label: Object.freeze({ de: "7 sechszackige Sterne", en: "7 six-pointed stars", fr: "7 etoiles a six branches" }),
     }),
     Object.freeze({
       id: "uk-map",

@@ -44,9 +44,9 @@ const stencilPathCache = new Map();
 let stencilSvgLoadPromise = null;
 
 const DEFAULT_VERSION_INFO = Object.freeze({
-  appVersion: "1.4.52",
-  cacheVersion: "v243",
-  label: "Weihnachtsstern-Vorlage aktualisiert",
+  appVersion: "1.4.58",
+  cacheVersion: "v249",
+  label: "Kompakte Mehrfach-Sternmotive ergänzt",
 });
 const SERVICE_WORKER_BASE_URL = "./service-worker.js";
 

@@ -20,6 +20,7 @@ const EXPORT_PRESETS = Object.freeze([
   { id: "instagram-square", group: "social", aspectWidth: 1, aspectHeight: 1, width: 1080 },
   { id: "instagram-landscape", group: "social", aspectWidth: 191, aspectHeight: 100, width: 1080 },
   { id: "story-reel", group: "social", aspectWidth: 9, aspectHeight: 16, width: 1080 },
+  { id: "instagram-reel", group: "social", aspectWidth: 9, aspectHeight: 16, width: 1080 },
   { id: "facebook-feed", group: "social", aspectWidth: 4, aspectHeight: 5, width: 1080 },
   { id: "open-graph", group: "social", aspectWidth: 1200, aspectHeight: 630, width: 1200 },
   { id: "x-landscape", group: "social", aspectWidth: 16, aspectHeight: 9, width: 1600 },
@@ -79,24 +80,29 @@ const EXPORT_PRESET_LABELS = Object.freeze({
     fr: { title: "1x4 large", subtitle: "4:1 · largeur libre" },
   },
   "instagram-feed": {
-    de: { title: "Instagram Feed", subtitle: "4:5 · 1080 px" },
-    en: { title: "Instagram Feed", subtitle: "4:5 · 1080 px" },
-    fr: { title: "Instagram Feed", subtitle: "4:5 · 1080 px" },
+    de: { title: "Instagram: Beitrag", subtitle: "4:5 · 1080 × 1350 px" },
+    en: { title: "Instagram: Post", subtitle: "4:5 · 1080 × 1350 px" },
+    fr: { title: "Instagram : Publication", subtitle: "4:5 · 1080 × 1350 px" },
   },
   "instagram-square": {
-    de: { title: "Instagram Quadrat", subtitle: "1:1 · 1080 px" },
-    en: { title: "Instagram Square", subtitle: "1:1 · 1080 px" },
-    fr: { title: "Instagram Carre", subtitle: "1:1 · 1080 px" },
+    de: { title: "Instagram: Beitrag", subtitle: "1:1 · 1080 × 1080 px" },
+    en: { title: "Instagram: Post", subtitle: "1:1 · 1080 × 1080 px" },
+    fr: { title: "Instagram : Publication", subtitle: "1:1 · 1080 × 1080 px" },
   },
   "instagram-landscape": {
-    de: { title: "Instagram Quer", subtitle: "1,91:1 · 1080 px" },
-    en: { title: "Instagram Landscape", subtitle: "1.91:1 · 1080 px" },
-    fr: { title: "Instagram Paysage", subtitle: "1,91:1 · 1080 px" },
+    de: { title: "Instagram: Beitrag", subtitle: "1,91:1 · 1080 × 565 px" },
+    en: { title: "Instagram: Post", subtitle: "1.91:1 · 1080 × 565 px" },
+    fr: { title: "Instagram : Publication", subtitle: "1,91:1 · 1080 × 565 px" },
   },
   "story-reel": {
-    de: { title: "Story / Reel", subtitle: "9:16 · 1080 px" },
-    en: { title: "Story / Reel", subtitle: "9:16 · 1080 px" },
-    fr: { title: "Story / Reel", subtitle: "9:16 · 1080 px" },
+    de: { title: "Instagram: Story", subtitle: "9:16 · 1080 × 1920 px" },
+    en: { title: "Instagram: Story", subtitle: "9:16 · 1080 × 1920 px" },
+    fr: { title: "Instagram : Story", subtitle: "9:16 · 1080 × 1920 px" },
+  },
+  "instagram-reel": {
+    de: { title: "Instagram: Reel", subtitle: "9:16 · 1080 × 1920 px" },
+    en: { title: "Instagram: Reel", subtitle: "9:16 · 1080 × 1920 px" },
+    fr: { title: "Instagram : Reel", subtitle: "9:16 · 1080 × 1920 px" },
   },
   "facebook-feed": {
     de: { title: "Facebook Feed", subtitle: "4:5 · 1080 px" },
@@ -128,6 +134,7 @@ const EXPORT_PRESET_LABELS = Object.freeze({
 const DEFAULT_SOCIAL_SAFE_AREA = Object.freeze({ top: 0.05, right: 0.05, bottom: 0.05, left: 0.05 });
 const SAFE_AREA_RATIOS_BY_PRESET = Object.freeze({
   "story-reel": Object.freeze({ top: 0.14, right: 0.06, bottom: 0.2, left: 0.06 }),
+  "instagram-reel": Object.freeze({ top: 0.14, right: 0.06, bottom: 0.2, left: 0.06 }),
 });
 
   window.FOTOCOLLAGE_EXPORT_CONFIG = {

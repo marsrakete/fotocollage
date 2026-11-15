@@ -140,6 +140,8 @@ Optional fuer Nerds:
 - Das Motiv `Koelner Dom` basiert auf [CologneCathedralSilhouette.svg](https://commons.wikimedia.org/wiki/File:CologneCathedralSilhouette.svg) von Jahobr und steht unter CC0 1.0. Der Massstabs-Text wurde fuer die Verwendung als Bildmaske entfernt.
 - Eine zweite, schlanke Dom-Silhouette mit spitzen Tuermen ist als eigenes Motiv verfuegbar.
 - Zwei Weihnachtsstern-Stanzen ergaenzt: ein fuenfzackiger Stern und ein Stern mit Schweif. Die Schweif-SVG wurde vom Nutzer bereitgestellt; der einfache Stern wurde passend dazu als eigene SVG erstellt.
+- Vier Stanzmotive zeigen jeweils 3, 5, 6 oder 7 massive sechszackige Sterne. Die SVG-Dateien wurden vom Nutzer bereitgestellt.
+- Die Weihnachtsmotive sind in der Auswahl thematisch gruppiert: Weihnachtsbaeume, Tannenzweig mit Kerze und Sterne. Der massive Baum sowie der Tannenzweig mit Kerze wurden vom Nutzer bereitgestellt.
 
 ## Export-Formate
 
@@ -191,7 +193,7 @@ Hinweis zu `og:image` / `twitter:image`:
 Schritt 4 enthaelt Export-Presets in zwei Gruppen:
 
 - `Freie Formate`: z. B. `1:1`, `4:5`, `3:4`, `9:16`, `16:9`, `1:3`, `3:1`, `1:4`, `4:1`
-- `Social Media`: z. B. Instagram Feed/Square/Landscape, Story/Reel, Facebook Feed, Open Graph/Twitter, X, LinkedIn, Pinterest
+- `Social Media`: z. B. Instagram: Beitrag, Instagram: Story/Reel, Facebook Feed, Open Graph/Twitter, X, LinkedIn, Pinterest
 
 Wichtig:
 
@@ -208,10 +210,10 @@ Empfohlene Vorlagen je Export-Preset:
 - `Breitbild (16:9)`: horizontale Vorlagen wie `3x1`, `4x1`, `triptych-horizontal`.
 - `3x1 hoch (1:3)` und `4x1 hoch (1:4)`: sehr hohe Story- oder Pin-Motive mit wenigen, grossen Feldern.
 - `1x3 breit (3:1)` und `1x4 breit (4:1)`: Banner, Header, Timeline-Motive.
-- `Instagram Feed (4:5)`: Portrait-lastige Vorlagen (`oben 1 / unten 2`, `2x3`, `1x2`).
-- `Instagram Quadrat (1:1)`: `2x2`, `3x3`, quadratische Misch-Layouts.
-- `Instagram Quer (1,91:1)`: `3x1`, `4x1`, breite Mosaik-Vorlagen.
-- `Story / Reel (9:16)`: `1x3`, `1x4`, vertikale Split-Layouts.
+- `Instagram: Beitrag (4:5)`: Portrait-lastige Vorlagen (`oben 1 / unten 2`, `2x3`, `1x2`). Quadrat und Querformat stehen als weitere `Instagram: Beitrag`-Presets mit eigenem Seitenverhaeltnis bereit.
+- `Instagram: Beitrag (1:1)`: `2x2`, `3x3`, quadratische Misch-Layouts.
+- `Instagram: Beitrag (1,91:1)`: `3x1`, `4x1`, breite Mosaik-Vorlagen.
+- `Instagram: Story` und `Instagram: Reel (9:16)`: `1x3`, `1x4`, vertikale Split-Layouts.
 - `Facebook Feed (4:5)`: analog zu Instagram Feed; gut fuer Portrait-Collagen.
 - `Open Graph / Twitter (1200x630)`: breite Vorlagen (`3x1`, `4x1`, `oben 3 / unten 1`) fuer Link-Cards.
 - `X / Twitter (16:9)`: breite Vorlagen mit klarer Motivmitte, z. B. `3x1` oder `4x1`.
@@ -417,6 +419,8 @@ Siehe [LICENSE](./LICENSE).
 
 Das SVG-Motiv `config/stencils/cologne-cathedral.svg` stammt von Jahobr ([Wikimedia Commons](https://commons.wikimedia.org/wiki/File:CologneCathedralSilhouette.svg)) und ist unter [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/deed.de) veroeffentlicht. Es ist ein separates Asset und nicht Bestandteil der Apache-Lizenz des uebrigen Projekts.
 Die SVG-Datei `config/stencils/christmas-star-tail.svg` wurde vom Nutzer bereitgestellt. `config/stencils/christmas-star.svg` ist ein neu erstelltes Motiv.
+Die SVG-Dateien `config/stencils/stars-3.svg`, `stars-5.svg`, `stars-6.svg` und `stars-7.svg` wurden vom Nutzer bereitgestellt.
+Auch `config/stencils/christmas-tree-solid.svg` und `config/stencils/christmas-branch-candle.svg` wurden vom Nutzer bereitgestellt.
 
 ## Urheber und Kontakt
 
