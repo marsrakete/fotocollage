@@ -381,11 +381,11 @@
                 <label class="field">
                   <span id="exportFormatLabel">Exportformat</span>
                   <select id="exportFormatSelect">
-                    <option value="png">PNG</option>
-                    <option value="jpeg">JPEG</option>
-                    <option value="pdf">PDF</option>
-                    <option value="pdf-a4" data-pdf-label="exportFormatPdfA4">PDF – A4-Raster</option>
-                    <option value="gif">GIF (animiert)</option>
+                    <option value="png" data-export-label="exportFormatPng">PNG</option>
+                    <option value="jpeg" data-export-label="exportFormatJpeg">JPEG</option>
+                    <option value="pdf" data-export-label="exportFormatPdf">PDF</option>
+                    <option value="pdf-a4" data-export-label="exportFormatPdfA4">PDF – A4-Raster</option>
+                    <option value="gif" data-export-label="exportFormatGif">GIF (animiert)</option>
                   </select>
                 </label>
                 <div class="form-grid" data-pdf-grid hidden></div>
@@ -654,10 +654,10 @@
                 <label class="field">
                   <span id="wordMaskOutputFormatLabel">Exportformat</span>
                   <select id="wordMaskOutputFormatSelect">
-                    <option value="png">PNG</option>
-                    <option value="jpeg">JPEG</option>
-                    <option value="pdf">PDF</option>
-                    <option value="pdf-a4" data-pdf-label="exportFormatPdfA4">PDF – A4-Raster</option>
+                    <option value="png" data-export-label="exportFormatPng">PNG</option>
+                    <option value="jpeg" data-export-label="exportFormatJpeg">JPEG</option>
+                    <option value="pdf" data-export-label="exportFormatPdf">PDF</option>
+                    <option value="pdf-a4" data-export-label="exportFormatPdfA4">PDF – A4-Raster</option>
                   </select>
                 </label>
                 <div class="form-grid" data-pdf-grid hidden></div>
@@ -676,18 +676,18 @@
 
     <template id="pdfGridTemplate">
       <label class="field">
-        <span data-pdf-label="pdfColumns">Spalten</span>
+        <span data-export-label="pdfColumns">Spalten</span>
         <input name="columns" type="number" inputmode="numeric" min="1" max="10" step="1" value="1" />
       </label>
       <label class="field">
-        <span data-pdf-label="pdfRows">Zeilen</span>
+        <span data-export-label="pdfRows">Zeilen</span>
         <input name="rows" type="number" inputmode="numeric" min="1" max="10" step="1" value="1" />
       </label>
       <label class="field">
-        <span data-pdf-label="pdfOrientation">Ausrichtung</span>
+        <span data-export-label="pdfOrientation">Ausrichtung</span>
         <select name="orientation">
-          <option value="portrait" data-pdf-label="pdfPortrait">Hochformat</option>
-          <option value="landscape" data-pdf-label="pdfLandscape">Querformat</option>
+          <option value="portrait" data-export-label="pdfPortrait">Hochformat</option>
+          <option value="landscape" data-export-label="pdfLandscape">Querformat</option>
         </select>
       </label>
     </template>

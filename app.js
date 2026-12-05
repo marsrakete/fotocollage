@@ -44,9 +44,9 @@ const stencilPathCache = new Map();
 let stencilSvgLoadPromise = null;
 
 const DEFAULT_VERSION_INFO = Object.freeze({
-  appVersion: "1.4.62",
-  cacheVersion: "v253",
-  label: "PDF-Export mit A4-Raster",
+  appVersion: "1.4.63",
+  cacheVersion: "v254",
+  label: "Beschriftung des A4-Rasterexports korrigiert",
 });
 const SERVICE_WORKER_BASE_URL = "./service-worker.js";
 
@@ -1458,8 +1458,8 @@ function renderWordMaskStencilOptions() {
 }
 
 function translateStaticUi() {
-  for (const element of document.querySelectorAll("[data-pdf-label]")) {
-    element.textContent = t(element.dataset.pdfLabel);
+  for (const element of document.querySelectorAll("[data-export-label]")) {
+    element.textContent = t(element.dataset.exportLabel);
   }
   document.title = t("appTitle");
   setText(els.heroEyebrow, "heroEyebrow");
@@ -1717,18 +1717,6 @@ function translateStaticUi() {
   if (els.languageSelect.options[3]) {
     els.languageSelect.options[3].textContent = "Fran\u00e7ais";
   }
-  if (els.exportFormatSelect.options[0]) {
-    els.exportFormatSelect.options[0].textContent = t("exportFormatPng");
-  }
-  if (els.exportFormatSelect.options[1]) {
-    els.exportFormatSelect.options[1].textContent = t("exportFormatJpeg");
-  }
-  if (els.exportFormatSelect.options[2]) {
-    els.exportFormatSelect.options[2].textContent = t("exportFormatPdf");
-  }
-  if (els.exportFormatSelect.options[3]) {
-    els.exportFormatSelect.options[3].textContent = t("exportFormatGif");
-  }
   if (els.wordMaskPresetSelect?.options?.[0]) {
     els.wordMaskPresetSelect.options[0].textContent = t("wordMaskPresetPostcard");
   }
@@ -1757,15 +1745,6 @@ function translateStaticUi() {
     els.wordMaskPresetSelect.options[8].textContent = t("wordMaskPresetFree");
   }
   updateWordMaskPresetMeta();
-  if (els.wordMaskOutputFormatSelect?.options?.[0]) {
-    els.wordMaskOutputFormatSelect.options[0].textContent = t("exportFormatPng");
-  }
-  if (els.wordMaskOutputFormatSelect?.options?.[1]) {
-    els.wordMaskOutputFormatSelect.options[1].textContent = t("exportFormatJpeg");
-  }
-  if (els.wordMaskOutputFormatSelect?.options?.[2]) {
-    els.wordMaskOutputFormatSelect.options[2].textContent = t("exportFormatPdf");
-  }
   if (els.wordMaskSubtitleInput) {
     els.wordMaskSubtitleInput.placeholder = t("wordMaskSubtitlePlaceholder");
   }
