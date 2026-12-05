@@ -1,4 +1,6 @@
 (() => {
+  const CHRISTMAS_GROUP = Object.freeze({ de: "Weihnachten", en: "Christmas", fr: "Noël" });
+
   const STENCIL_OPTIONS = Object.freeze([
     Object.freeze({
       id: "word",
@@ -132,27 +134,56 @@
     Object.freeze({
       id: "christmas-tree",
       src: "./config/stencils/christmas-tree.svg",
+      group: CHRISTMAS_GROUP,
       label: Object.freeze({ de: "Weihnachtsbaum", en: "Christmas tree", fr: "Sapin de Noel" }),
     }),
     Object.freeze({
       id: "christmas-tree-solid",
       src: "./config/stencils/christmas-tree-solid.svg",
+      group: CHRISTMAS_GROUP,
       label: Object.freeze({ de: "Weihnachtsbaum massiv", en: "Solid Christmas tree", fr: "Sapin de Noel plein" }),
     }),
     Object.freeze({
       id: "christmas-branch-candle",
       src: "./config/stencils/christmas-branch-candle.svg",
+      group: CHRISTMAS_GROUP,
       label: Object.freeze({ de: "Tannenzweig mit Kerze", en: "Fir branch with candle", fr: "Branche de sapin avec bougie" }),
     }),
     Object.freeze({
       id: "christmas-star-tail",
       src: "./config/stencils/christmas-star-tail.svg",
+      group: CHRISTMAS_GROUP,
       label: Object.freeze({ de: "Weihnachtsstern mit Schweif", en: "Christmas star with tail", fr: "Etoile de Noel avec trainee" }),
     }),
     Object.freeze({
       id: "christmas-star",
       src: "./config/stencils/christmas-star.svg",
+      group: CHRISTMAS_GROUP,
       label: Object.freeze({ de: "Weihnachtsstern", en: "Christmas star", fr: "Etoile de Noel" }),
+    }),
+    Object.freeze({
+      id: "nikolausszene",
+      src: "./config/stencils/nikolausszene.svg",
+      group: CHRISTMAS_GROUP,
+      label: Object.freeze({ de: "Nikolausszene", en: "St. Nicholas scene", fr: "Scène de la Saint-Nicolas" }),
+    }),
+    Object.freeze({
+      id: "nikolausstiefel",
+      src: "./config/stencils/nikolausstiefel.svg",
+      group: CHRISTMAS_GROUP,
+      label: Object.freeze({ de: "Nikolausstiefel", en: "St. Nicholas boot", fr: "Botte de la Saint-Nicolas" }),
+    }),
+    Object.freeze({
+      id: "nikolaus-bischof",
+      src: "./config/stencils/nikolaus-bischof.svg",
+      group: CHRISTMAS_GROUP,
+      label: Object.freeze({ de: "Nikolaus mit Bischofsstab", en: "St. Nicholas with crozier", fr: "Saint Nicolas avec sa crosse" }),
+    }),
+    Object.freeze({
+      id: "weihnachtsmann-kopf",
+      src: "./config/stencils/weihnachtsmann-kopf.svg",
+      group: CHRISTMAS_GROUP,
+      label: Object.freeze({ de: "Weihnachtsmannkopf", en: "Santa Claus face", fr: "Visage du père Noël" }),
     }),
     Object.freeze({
       id: "stars-3",

@@ -44,9 +44,9 @@ const stencilPathCache = new Map();
 let stencilSvgLoadPromise = null;
 
 const DEFAULT_VERSION_INFO = Object.freeze({
-  appVersion: "1.4.58",
-  cacheVersion: "v249",
-  label: "Kompakte Mehrfach-Sternmotive ergänzt",
+  appVersion: "1.4.59",
+  cacheVersion: "v250",
+  label: "Vier neue Weihnachtsmotive ergänzt",
 });
 const SERVICE_WORKER_BASE_URL = "./service-worker.js";
 

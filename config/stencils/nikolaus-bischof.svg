@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="430" height="610" viewBox="0 0 430 610">
+  <title>Heiliger Nikolaus mit Mitra, Krummstab und Buch</title>
+  <!-- Vereinfachte Silhouette nach der CC0-Vorlage auf FreeSVG:
+       https://freesvg.org/saint-nicholas-bishop-with-crozier-and-book -->
+  <g fill="#000">
+    <!-- Mitra, Profil und Mantel -->
+    <path d="M167 163 C169 126 197 99 241 76
+      Q249 72 253 82 C268 115 275 143 270 167
+      Q268 183 257 193 L255 206 Q255 212 244 214
+      Q244 228 231 241 C257 258 262 282 270 310
+      L307 334 Q329 345 332 376 L339 446
+      C341 470 321 482 316 498 L331 557
+      Q339 576 318 580 C287 584 266 575 245 582
+      C222 590 202 578 179 586 C149 595 123 586 99 592
+      Q76 597 67 581 C54 551 66 492 65 454
+      L63 317 C64 261 88 216 122 199
+      Q144 188 167 163 Z"/>
+    <!-- Krummstab mit breitem, offenem Haken -->
+    <path d="M327 571 L72 90
+      C53 85 39 74 34 58 C26 34 42 13 65 12
+      C90 10 110 25 112 46 Q114 59 103 61
+      Q92 63 91 50 C90 39 83 32 73 33 C60 33 53 42 57 53
+      C61 63 71 67 82 69 Q88 70 92 77
+      L350 560 Q358 576 347 582 Q335 588 327 571 Z"/>
+    <!-- Buch mit den drei Goldkugeln -->
+    <path d="M250 315 L278 300
+      C273 288 280 276 291 274 C303 272 312 278 314 287
+      C316 275 325 267 337 268 C350 269 358 278 357 290
+      C366 283 379 289 382 299 Q385 305 382 311
+      L407 326 Q413 330 410 343 L407 355
+      Q405 361 397 362 L297 367 Q288 366 283 361
+      L253 343 Z"/>
+  </g>
+</svg>

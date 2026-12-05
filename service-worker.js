@@ -1,5 +1,5 @@
 const CACHE_PREFIX = "fotocollage-cache";
-const CACHE_VERSION = "v249";
+const CACHE_VERSION = "v250";
 const CACHE_NAME = `${CACHE_PREFIX}-${CACHE_VERSION}`;
 const APP_SHELL_PATTERNS = [
   /\/$/,
@@ -49,6 +49,10 @@ const ASSETS = [
   "./config/stencils/christmas-branch-candle.svg",
   "./config/stencils/christmas-star-tail.svg",
   "./config/stencils/christmas-star.svg",
+  "./config/stencils/nikolausszene.svg",
+  "./config/stencils/nikolausstiefel.svg",
+  "./config/stencils/nikolaus-bischof.svg",
+  "./config/stencils/weihnachtsmann-kopf.svg",
   "./config/stencils/stars-3.svg",
   "./config/stencils/stars-5.svg",
   "./config/stencils/stars-6.svg",
