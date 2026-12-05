@@ -44,9 +44,9 @@ const stencilPathCache = new Map();
 let stencilSvgLoadPromise = null;
 
 const DEFAULT_VERSION_INFO = Object.freeze({
-  appVersion: "1.4.61",
-  cacheVersion: "v252",
-  label: "Motivauswahl nach Themen gruppiert",
+  appVersion: "1.4.62",
+  cacheVersion: "v253",
+  label: "PDF-Export mit A4-Raster",
 });
 const SERVICE_WORKER_BASE_URL = "./service-worker.js";
 
@@ -1458,6 +1458,9 @@ function renderWordMaskStencilOptions() {
 }
 
 function translateStaticUi() {
+  for (const element of document.querySelectorAll("[data-pdf-label]")) {
+    element.textContent = t(element.dataset.pdfLabel);
+  }
   document.title = t("appTitle");
   setText(els.heroEyebrow, "heroEyebrow");
   setText(els.appTitle, "appTitle");
@@ -5240,6 +5243,7 @@ function updateExportActionButtons() {
 function updateExportFormatUi() {
   state.exportFormat = String(els.exportFormatSelect.value || "png").toLowerCase();
   const preset = getExportPresetDefinition();
+  updatePdfGridUi(els.exportFormatSelect);
   const isGif = state.exportFormat === "gif";
   const widthLocked = !isGif && Boolean(preset.width);
   if (!widthLocked && state.exportWidthLocked) {
@@ -5435,6 +5439,7 @@ function syncWordMaskStateFromInputs() {
   state.wordMask.subtitleSmallCaps = Boolean(els.wordMaskSubtitleSmallCapsInput?.checked);
   state.wordMask.subtitleColor = String(els.wordMaskSubtitleColorInput?.value || state.wordMask.subtitleColor);
   state.wordMask.outputFormat = String(els.wordMaskOutputFormatSelect?.value || state.wordMask.outputFormat).toLowerCase();
+  updatePdfGridUi(els.wordMaskOutputFormatSelect);
   if (els.wordMaskSizeInput) els.wordMaskSizeInput.value = String(state.wordMask.fontSize);
   if (els.wordMaskShapeSizeInput) els.wordMaskShapeSizeInput.value = String(state.wordMask.fontSize);
   if (els.wordMaskShapeSizeValue) els.wordMaskShapeSizeValue.textContent = String(state.wordMask.fontSize);
@@ -5469,7 +5474,10 @@ function syncWordMaskInputsFromState() {
   if (els.wordMaskSubtitleItalicInput) els.wordMaskSubtitleItalicInput.checked = state.wordMask.subtitleItalic;
   if (els.wordMaskSubtitleSmallCapsInput) els.wordMaskSubtitleSmallCapsInput.checked = Boolean(state.wordMask.subtitleSmallCaps);
   if (els.wordMaskSubtitleColorInput) els.wordMaskSubtitleColorInput.value = state.wordMask.subtitleColor;
-  if (els.wordMaskOutputFormatSelect) els.wordMaskOutputFormatSelect.value = state.wordMask.outputFormat;
+  if (els.wordMaskOutputFormatSelect) {
+    els.wordMaskOutputFormatSelect.value = state.wordMask.outputFormat;
+    updatePdfGridUi(els.wordMaskOutputFormatSelect);
+  }
   updateWordMaskFreeSizeUi();
   updateWordMaskPresetMeta();
   updateWordMaskStencilUi();
@@ -6820,15 +6828,8 @@ function renderWordMaskPhotoOrder() {
 async function buildWordMaskPayload() {
   renderWordMaskPreview();
   const format = String(state.wordMask.outputFormat || "png").toLowerCase();
-  if (format === "pdf") {
-    const jpegBlob = await canvasToBlob(els.wordMaskCanvas, "image/jpeg", 0.92);
-    const jpegBytes = new Uint8Array(await jpegBlob.arrayBuffer());
-    const pdfBlob = createPdfFromJpegBytes(jpegBytes, els.wordMaskCanvas.width, els.wordMaskCanvas.height);
-    return {
-      blob: pdfBlob,
-      filename: buildTimestampFilename("pdf"),
-      mimeType: "application/pdf",
-    };
+  if (format === "pdf" || format === "pdf-a4") {
+    return buildPdfPayload(els.wordMaskCanvas, els.wordMaskOutputFormatSelect);
   }
   const isJpeg = format === "jpeg" || format === "jpg";
   const blob = await canvasToBlob(els.wordMaskCanvas, isJpeg ? "image/jpeg" : "image/png", isJpeg ? 0.92 : undefined);
@@ -7265,7 +7266,57 @@ function encodeAnimatedGif(frameIndexArrays, width, height, delaySeconds) {
   return new Blob(chunks, { type: "image/gif" });
 }
 
-function createPdfFromJpegBytes(jpegBytes, width, height) {
+function updatePdfGridUi(formatSelect) {
+  const grid = formatSelect?.closest("label").nextElementSibling;
+  if (grid) grid.hidden = formatSelect.value !== "pdf-a4";
+}
+
+async function buildPdfPayload(canvas, formatSelect) {
+  let gridOptions;
+  if (formatSelect.value === "pdf-a4") {
+    const grid = formatSelect.closest("label").nextElementSibling;
+    const count = (name) => {
+      const field = grid.querySelector(`[name="${name}"]`);
+      const value = clamp(Math.round(field.valueAsNumber || 1), 1, Number(field.max));
+      field.value = String(value);
+      return value;
+    };
+    gridOptions = {
+      columns: count("columns"),
+      rows: count("rows"),
+      landscape: grid.querySelector('[name="orientation"]').value === "landscape",
+    };
+  }
+  const jpegBlob = await canvasToBlob(canvas, "image/jpeg", 0.92);
+  const jpegBytes = new Uint8Array(await jpegBlob.arrayBuffer());
+  const blob = createPdfFromJpegBytes(jpegBytes, canvas.width, canvas.height, gridOptions);
+  return { blob, filename: buildTimestampFilename("pdf"), mimeType: "application/pdf" };
+}
+
+function createPdfFromJpegBytes(jpegBytes, width, height, grid) {
+  let pageWidth = width;
+  let pageHeight = height;
+  let content = `q\n${width} 0 0 ${height} 0 0 cm\n/Im0 Do\nQ\n`;
+  if (grid) {
+    const ptPerMm = 72 / 25.4;
+    pageWidth = (grid.landscape ? 297 : 210) * ptPerMm;
+    pageHeight = (grid.landscape ? 210 : 297) * ptPerMm;
+    const margin = 10 * ptPerMm;
+    const gap = 4 * ptPerMm;
+    const cellWidth = (pageWidth - 2 * margin - (grid.columns - 1) * gap) / grid.columns;
+    const cellHeight = (pageHeight - 2 * margin - (grid.rows - 1) * gap) / grid.rows;
+    const scale = Math.min(cellWidth / width, cellHeight / height);
+    const imageWidth = width * scale;
+    const imageHeight = height * scale;
+    content = "";
+    for (let row = 0; row < grid.rows; row += 1) {
+      for (let column = 0; column < grid.columns; column += 1) {
+        const x = margin + column * (cellWidth + gap) + (cellWidth - imageWidth) / 2;
+        const y = pageHeight - margin - row * (cellHeight + gap) - (cellHeight + imageHeight) / 2;
+        content += `q\n${imageWidth.toFixed(5)} 0 0 ${imageHeight.toFixed(5)} ${x.toFixed(5)} ${y.toFixed(5)} cm\n/Im0 Do\nQ\n`;
+      }
+    }
+  }
   const encoder = new TextEncoder();
   const chunks = [];
   const offsets = [0];
@@ -7284,12 +7335,11 @@ function createPdfFromJpegBytes(jpegBytes, width, height) {
   markOffset();
   pushText("2 0 obj\n<< /Type /Pages /Kids [3 0 R] /Count 1 >>\nendobj\n");
   markOffset();
-  pushText(`3 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${width} ${height}] /Resources << /XObject << /Im0 4 0 R >> >> /Contents 5 0 R >>\nendobj\n`);
+  pushText(`3 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${pageWidth} ${pageHeight}] /Resources << /XObject << /Im0 4 0 R >> >> /Contents 5 0 R >>\nendobj\n`);
   markOffset();
   pushText(`4 0 obj\n<< /Type /XObject /Subtype /Image /Width ${width} /Height ${height} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${jpegBytes.length} >>\nstream\n`);
   push(jpegBytes);
   pushText("\nendstream\nendobj\n");
-  const content = `q\n${width} 0 0 ${height} 0 0 cm\n/Im0 Do\nQ\n`;
   markOffset();
   pushText(`5 0 obj\n<< /Length ${content.length} >>\nstream\n${content}endstream\nendobj\n`);
 
@@ -7326,11 +7376,8 @@ async function buildExportPayload() {
     const blob = await applyExifToJpegBlob(rawBlob, new Date());
     return { blob, filename: buildTimestampFilename("jpg"), mimeType: "image/jpeg" };
   }
-  if (exportFormat === "pdf") {
-    const jpegBlob = await canvasToBlob(canvas, "image/jpeg", 0.92);
-    const jpegBytes = new Uint8Array(await jpegBlob.arrayBuffer());
-    const pdfBlob = createPdfFromJpegBytes(jpegBytes, canvas.width, canvas.height);
-    return { blob: pdfBlob, filename: buildTimestampFilename("pdf"), mimeType: "application/pdf" };
+  if (exportFormat === "pdf" || exportFormat === "pdf-a4") {
+    return buildPdfPayload(canvas, els.exportFormatSelect);
   }
   if (exportFormat === "gif") {
     setExportStatus(t("gifRendering"), true);
@@ -8323,6 +8370,10 @@ function loadInitialLayoutSettings() {
 }
 
 function init() {
+  const pdfGridTemplate = document.getElementById("pdfGridTemplate");
+  for (const grid of document.querySelectorAll("[data-pdf-grid]")) {
+    grid.append(pdfGridTemplate.content.cloneNode(true));
+  }
   loadInitialPreferences();
   loadTipPreference();
   loadInitialLayoutSettings();

@@ -384,9 +384,11 @@
                     <option value="png">PNG</option>
                     <option value="jpeg">JPEG</option>
                     <option value="pdf">PDF</option>
+                    <option value="pdf-a4" data-pdf-label="exportFormatPdfA4">PDF – A4-Raster</option>
                     <option value="gif">GIF (animiert)</option>
                   </select>
                 </label>
+                <div class="form-grid" data-pdf-grid hidden></div>
                 <label class="field" id="gifDelayField" hidden>
                   <span id="gifDelayLabel">Sekunden zwischen Frames</span>
                   <input id="gifDelayInput" type="range" min="0.1" max="10" step="0.1" value="1.0" />
@@ -655,8 +657,10 @@
                     <option value="png">PNG</option>
                     <option value="jpeg">JPEG</option>
                     <option value="pdf">PDF</option>
+                    <option value="pdf-a4" data-pdf-label="exportFormatPdfA4">PDF – A4-Raster</option>
                   </select>
                 </label>
+                <div class="form-grid" data-pdf-grid hidden></div>
                 <div class="settings-footer wordmask-actions">
                   <button id="wordMaskShareButton" class="primary" type="button">Teilen</button>
                   <button id="wordMaskSaveButton" class="secondary" type="button">Speichern</button>
@@ -669,6 +673,24 @@
         </section>
       </main>
     </div>
+
+    <template id="pdfGridTemplate">
+      <label class="field">
+        <span data-pdf-label="pdfColumns">Spalten</span>
+        <input name="columns" type="number" inputmode="numeric" min="1" max="10" step="1" value="1" />
+      </label>
+      <label class="field">
+        <span data-pdf-label="pdfRows">Zeilen</span>
+        <input name="rows" type="number" inputmode="numeric" min="1" max="10" step="1" value="1" />
+      </label>
+      <label class="field">
+        <span data-pdf-label="pdfOrientation">Ausrichtung</span>
+        <select name="orientation">
+          <option value="portrait" data-pdf-label="pdfPortrait">Hochformat</option>
+          <option value="landscape" data-pdf-label="pdfLandscape">Querformat</option>
+        </select>
+      </label>
+    </template>
 
     <template id="slotTemplate">
       <div class="slot" role="button" tabindex="0">
